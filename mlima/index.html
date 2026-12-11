@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mlima Coffee Bar</title>
+<meta name="claude:search" content="A scroll-animated website for Mlima, a Nairobi coffee bar and roastery serving Kenyan single-origin coffee. Visitors scroll through the coffee's journey from red cherry to roasted cup, browse a priced menu, watch a day at the bar pass by, see the beans on sale and the opening hours. Espresso brown, cherry red and green-bean colours with huge condensed type, in the style of an award-winning coffee brand site.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='16' rx='11' ry='14' fill='%23a8231b'/%3E%3Cpath d='M16 3c-5 6 5 20 0 26' stroke='%23160e0a' stroke-width='2.4' fill='none'/%3E%3C/svg%3E">
+<style>@font-face{font-family:'Archivo';font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo-italic-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Archivo';font-style:italic;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo-normal-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}</style>
+<style>
+/* VOICE: warm, confident, a little cheeky — a neighbourhood roastery that knows its farms.
+   IDEA: the page roasts as you scroll — cherry red, green bean, roast brown, espresso.
+   PICTURE: real photography that grows out of a poster-sized wordmark; a live roast gauge.
+   COLOUR+TYPE: espresso #160e0a, cherry #a8231b, green bean #cfd3b4, crema #e7c08a; Archivo across its width axis.
+   LAYOUT: pinned scenes, a horizontal day, stacking bean cards, then plain useful info. */
+:root{--esp:#160e0a;--cherry:#a8231b;--bean:#cfd3b4;--roast:#5a3420;--crema:#e7c08a;--milk:#f3ede3;--ink:#160e0a;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--esp);color:var(--milk);font:16px/1.55 "Archivo",system-ui,sans-serif;font-variation-settings:"wdth" 100;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:800;line-height:.95;text-wrap:balance}
+.wrap{max-width:1320px;margin:0 auto;padding:0 max(4vw,18px)}
+.big{font-size:clamp(48px,8vw,124px);font-weight:850;font-variation-settings:"wdth" 62;letter-spacing:-.02em;line-height:.9}
+.note{font-size:13px;opacity:.65;margin:18px 0 0}
+:focus-visible{outline:2px solid var(--crema);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+.loader{position:fixed;inset:0;z-index:100;background:var(--esp);display:none;place-items:center;color:var(--crema)}
+.js .loader{display:grid}
+.loader b{display:block;font-size:clamp(88px,20vw,260px);font-variation-settings:"wdth" 62;font-weight:900;letter-spacing:-.03em;line-height:.9}
+.loader small{display:block;text-align:center;font-size:15px;color:var(--milk);opacity:.75;margin-top:10px}
+.loader i{position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--cherry)}
+nav.top{position:fixed;top:12px;left:max(3vw,12px);right:max(3vw,12px);z-index:50;display:flex;align-items:center;justify-content:space-between;gap:10px;pointer-events:none}
+.pill{pointer-events:auto;display:flex;align-items:center;gap:4px;background:rgba(22,14,10,.62);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--milk);border-radius:99px;padding:4px;border:1px solid rgba(243,237,227,.12)}
+.pill a{text-decoration:none;font-size:15px;padding:9px 14px;border-radius:99px;min-height:40px;display:flex;align-items:center}
+.pill a:hover{background:rgba(243,237,227,.12)}
+.logo{font-weight:850;font-size:21px!important;font-variation-settings:"wdth" 125;letter-spacing:-.03em;padding:8px 16px!important}
+.gauge{display:flex;align-items:center;gap:8px;font-size:14px;padding:0 14px 0 10px;white-space:nowrap;border-left:1px solid rgba(243,237,227,.16);margin-left:4px;min-height:40px}
+.gauge i{width:12px;height:12px;border-radius:50%;background:#9aa36f;box-shadow:0 0 0 2px rgba(243,237,227,.25)}
+@media(max-width:700px){.gauge{display:none}.pill a{padding:9px 11px}}
+</style>
+<div class="grain" aria-hidden="true"></div>
+<div class="loader" aria-hidden="true"><div><b><span id="ld">20</span>°C</b><small>Preheating the drum</small></div><i id="lbar"></i></div>
+<nav class="top" aria-label="Main">
+  <div class="pill"><a class="logo" href="#top">mlima</a></div>
+  <div class="pill"><a href="#menu">Menu</a><a href="#beans">Beans</a><a href="#visit">Visit</a><span class="gauge" aria-hidden="true" title="How roasted this page is"><i id="gdot"></i><span id="gname">Green</span></span></div>
+</nav>
+
+<style>
+.hero{position:relative;height:100svh;overflow:hidden;background:var(--esp)}
+.hero .word{position:absolute;left:0;right:0;bottom:-.06em;text-align:center;font-weight:900;font-variation-settings:"wdth" 62;font-size:31vw;line-height:.8;letter-spacing:-.035em;color:var(--cherry);white-space:nowrap;user-select:none;margin:0}
+.hero .word span{display:inline-block}
+.hero .media{position:absolute;inset:0;z-index:2;clip-path:inset(17% 36.5% 24% 36.5% round 16px);will-change:clip-path}
+.hero .media img{width:100%;height:100%;object-fit:cover;transform:scale(1.3)}
+.hero .shade{position:absolute;inset:0;background:rgba(22,14,10,.55);opacity:0}
+.hero .top{position:absolute;z-index:3;left:max(4vw,18px);right:max(4vw,18px);top:96px;display:flex;justify-content:space-between;gap:24px}
+.hero .top p{margin:0;max-width:24ch;font-size:clamp(17px,1.5vw,21px);line-height:1.35}
+.hero .side{text-align:right;font-size:14px;line-height:1.7}
+.open{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.open::before{content:"";width:9px;height:9px;border-radius:50%;background:#7bd389}
+.open.closed::before{background:#ff6b5b}
+.hero .tag{position:absolute;z-index:3;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(40px,7vw,104px);font-weight:850;font-variation-settings:"wdth" 70;line-height:.95;color:var(--milk);opacity:0;padding:0 18px;margin:0;text-wrap:balance}
+.hero .hint{position:absolute;z-index:3;left:50%;bottom:18px;transform:translateX(-50%);font-size:13px;opacity:.7;display:none}
+@media(max-width:700px),(orientation:portrait){.hero .media{clip-path:inset(28% 12% 13% 12% round 14px)}}
+@media(max-width:700px){.hero .top{flex-direction:column;top:84px;gap:10px}.hero .side{text-align:left}.hero .word{font-size:31.5vw}}
+</style>
+<header class="hero" id="top">
+  <h1 class="word" id="word" aria-label="Mlima"><span>ML</span><span>IMA</span></h1>
+  <div class="media"><img src="img/espresso-pour.webp" alt="Two espresso shots pouring into brown cups" fetchpriority="high"><div class="shade"></div></div>
+  <div class="top">
+    <p>Coffee from the slopes of Mount Kenya, roasted in our back room, poured at the front.</p>
+    <div class="side"><span class="open" id="open">Open today</span><br>Coffee bar &amp; roastery · Nairobi</div>
+  </div>
+  <p class="tag">Every cup starts<br>as a cherry.</p>
+</header>
+
+<style>
+.marq-wrap{background:linear-gradient(var(--esp) 50%,var(--cherry) 50%);overflow:hidden;padding:10px 0}
+.marq{background:var(--crema);color:var(--esp);transform:rotate(-2deg);width:110vw;margin-left:-5vw;padding:14px 0}
+.marq div{display:flex;white-space:nowrap;width:max-content;font-weight:850;font-size:clamp(30px,4.6vw,66px);font-variation-settings:"wdth" 70;line-height:1}
+.marq span{padding-right:.55em}
+.marq span::after{content:"";display:inline-block;width:.32em;height:.42em;border-radius:50%;background:var(--cherry);margin-left:.55em;vertical-align:.12em}
+</style>
+<div class="marq-wrap" aria-hidden="true"><div class="marq"><div id="mq"><span>Nyeri</span><span>Kirinyaga</span><span>Murang'a</span><span>Embu</span><span>SL28</span><span>SL34</span><span>Ruiru 11</span><span>Batian</span></div></div></div>
+
+<style>
+.story{--bg:#a8231b;--fg:#f3ede3;position:relative;overflow:hidden;background:var(--cherry);color:var(--fg)}
+.js .story{height:100svh}.sbg{position:absolute;inset:0}.sbg i{position:absolute;inset:0}.js .sbg i+i{clip-path:inset(100% 0 0 0)}
+.story .grid{position:relative}
+.story .grid{height:100%;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5vw;padding:90px max(4vw,18px) 40px;max-width:1320px;margin:0 auto}
+.story .temp{font-size:clamp(88px,13vw,210px);font-weight:900;font-variation-settings:"wdth" 62;line-height:.82;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.story .chap{display:grid;margin-top:22px}
+.story .ch{margin-bottom:28px}
+.js .story .ch{grid-area:1/1;margin:0}.js .story .ch+.ch{visibility:hidden}
+.story .ch small{display:block;font-size:14px;opacity:.75;margin-bottom:10px}
+.story h2{font-size:clamp(34px,4.2vw,58px);margin:0 0 14px;font-variation-settings:"wdth" 80}
+.story p{margin:0;max-width:42ch;font-size:clamp(16px,1.25vw,18px)}
+.story .pics{position:relative;height:min(72svh,660px);border-radius:16px;overflow:hidden}
+.story .pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.js .story .pics img+img{clip-path:inset(100% 0 0 0)}
+.steps{display:flex;gap:6px;margin-top:32px;list-style:none;padding:0;flex-wrap:wrap}
+.steps li{font-size:13px;padding:6px 12px;border-radius:99px;border:1px solid currentColor;opacity:.45;transition:opacity .3s,background .3s}
+.steps li.on{opacity:1;background:var(--fg);color:var(--bg);border-color:var(--fg)}
+@media(max-width:800px){.story .grid{grid-template-columns:1fr;grid-template-rows:38svh auto;padding-top:74px;gap:18px;align-content:start}.story .pics{order:-1;height:100%}.story .temp{font-size:clamp(64px,19vw,104px)}.story .chap{margin-top:12px}.story h2{margin-bottom:8px}.steps{margin-top:18px}}
+</style>
+<section class="story" id="story" aria-label="From cherry to cup">
+  <div class="sbg" aria-hidden="true"><i style="background:#a8231b"></i><i style="background:#cfd3b4"></i><i style="background:#5a3420"></i><i style="background:#160e0a"></i></div>
+  <div class="grid">
+    <div>
+      <div class="temp" aria-hidden="true"><span id="tnum">24</span>°C</div>
+      <div class="chap">
+        <div class="ch"><small>On the farm, mid-morning</small><h2>Picked only when red</h2><p>Smallholder farmers around Nyeri hand-pick ripe cherries at 1,700 metres. Anything under-ripe stays on the tree for another week.</p></div>
+        <div class="ch"><small>On the drying beds</small><h2>Washed, then dried slow</h2><p>The fruit is pulped, fermented overnight and dried on raised beds for up to three weeks. That's where the bright, blackcurrant snap of Kenyan coffee comes from.</p></div>
+        <div class="ch"><small>Inside our drum</small><h2>First crack</h2><p>We roast small batches twice a week. At about 196°C the beans crack open; we drop them a minute later so the fruit stays loud.</p></div>
+        <div class="ch"><small>At the bar</small><h2>Poured at 93°C</h2><p>Ground to order, weighed on every shot, poured by people who'll happily talk you through it — or leave you to your laptop.</p></div>
+      </div>
+      <ol class="steps" id="steps"><li class="on">Farm</li><li>Drying bed</li><li>Roaster</li><li>Bar</li></ol>
+    </div>
+    <div class="pics">
+      <img src="img/cherries-hands.webp" alt="Hands holding freshly picked red coffee cherries">
+      <img src="img/cherry.webp" alt="A single ripe coffee cherry held between fingers" loading="lazy">
+      <img src="img/roaster.webp" alt="Roasted beans turning in the cooling tray of a roaster" loading="lazy">
+      <img src="img/pour-server.webp" alt="Filter coffee poured from a glass pitcher" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<style>
+.menu{background:var(--esp);padding:clamp(90px,12vw,160px) 0}
+.menu .g{display:grid;grid-template-columns:5fr 7fr;gap:5vw;align-items:start}
+.menu figure{position:sticky;top:96px;margin:0;border-radius:16px;overflow:hidden;aspect-ratio:4/5;background:#2a1c15}
+.menu figure img{width:100%;height:100%;object-fit:cover}
+.menu figcaption{position:absolute;left:16px;bottom:16px;background:rgba(22,14,10,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:8px 14px;border-radius:99px;font-size:14px}
+.menu h2{color:var(--crema);margin-bottom:28px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.tabs button{font:inherit;font-size:15px;border:1px solid rgba(243,237,227,.3);background:none;color:var(--milk);border-radius:99px;padding:10px 18px;min-height:44px;cursor:pointer}
+.tabs button:hover{border-color:var(--milk)}
+.tabs button[aria-selected=true]{background:var(--milk);color:var(--esp);border-color:var(--milk)}
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid rgba(243,237,227,.2)}
+.rows li{display:grid;grid-template-columns:1fr auto;gap:4px 24px;padding:20px 0;border-bottom:1px solid rgba(243,237,227,.2);transition:padding .35s cubic-bezier(.2,.7,.2,1),color .35s;cursor:default}
+.rows li:hover,.rows li:focus{padding-left:14px;color:var(--crema);outline:none}
+.rows b{font-size:clamp(24px,2.6vw,38px);font-weight:700;font-variation-settings:"wdth" 80;line-height:1.05}
+.rows span{grid-column:1;opacity:.72;font-size:15px}
+.rows em{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;font-size:clamp(18px,1.8vw,22px);white-space:nowrap;color:var(--crema)}
+@media(max-width:800px){.menu{padding-top:56px}.menu .g{grid-template-columns:1fr}.menu figure{position:relative;top:0;aspect-ratio:16/10;order:-1}}
+</style>
+<section class="menu" id="menu">
+  <div class="wrap g">
+    <figure><img id="mimg" src="img/espresso-cup.webp" alt=""><figcaption id="mcap">Espresso</figcaption></figure>
+    <div>
+      <h2 class="big">Pull, pour,<br>steam.</h2>
+      <div class="tabs" role="tablist" aria-label="Menu sections" id="tabs"></div>
+      <ul class="rows" id="rows" role="tabpanel"></ul>
+      <p class="note">Sample menu and prices in Kenyan shillings, to swap for your own.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.day{position:relative;background:var(--bean);color:var(--ink);overflow:hidden}
+.day .frame{display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,3svh,32px);padding:88px 0 28px;height:100svh}
+.day .head{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.sun{position:relative;width:min(520px,100%);height:28px;font-size:13px;display:flex;justify-content:space-between;align-items:end;font-weight:600}
+.sun::before{content:"";position:absolute;left:0;right:0;top:8px;height:2px;background:currentColor;opacity:.25}
+.sun i{position:absolute;top:2px;left:0;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--cherry)}
+.day .scroller{overflow-x:auto}
+.js .day .scroller{overflow:visible}
+.day .track{display:flex;gap:24px;padding:0 max(4vw,18px);width:max-content}
+.day .card{flex:none;width:calc(min(42svh,410px)*.8)}
+.day .card img{width:100%;height:min(42svh,410px);transition:transform .6s}
+.day .card:hover img{transform:scale(1.03)}
+.day .card img{object-fit:cover;border-radius:12px}
+.day .card time{display:block;font-weight:900;font-variation-settings:"wdth" 62;font-size:clamp(40px,5svh,56px);line-height:1;margin:14px 0 6px}
+.day .card p{margin:0;font-size:15px;line-height:1.45}
+@media(max-width:700px){.day .frame{height:auto;padding:80px 0 60px}.js .day .scroller,.day .scroller{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.day .card{width:72vw;scroll-snap-align:center}.day .card img{height:auto;aspect-ratio:4/5}.sun{display:none}}
+</style>
+<section class="day" id="day">
+  <div class="frame">
+    <div class="wrap head"><h2 class="big">A day at Mlima</h2><div class="sun" aria-hidden="true"><span>6:30</span><span>21:00</span><i id="sun"></i></div></div>
+    <div class="scroller" tabindex="0" aria-label="A day at Mlima, scrolls sideways"><div class="track" id="track">
+      <article class="card"><img src="img/corner.webp" alt="Warm corner of the café under hanging lamps" loading="lazy"><time>6:30</time><p>Doors open. Batch brew is already on for the early commute.</p></article>
+      <article class="card"><img src="img/latte-pour.webp" alt="Latte art being poured into a white cup" loading="lazy"><time>8:00</time><p>Rush hour. Two grinders, three baristas, flat whites in under four minutes.</p></article>
+      <article class="card"><img src="img/pourover-field.webp" alt="Pour-over coffee brewed outdoors" loading="lazy"><time>10:30</time><p>Brew class on the terrace, Thursdays. Bring your own dripper or borrow ours.</p></article>
+      <article class="card"><img src="img/pour-glass.webp" alt="Filter coffee poured into a glass" loading="lazy"><time>13:00</time><p>Slow lunch. Pour-overs one cup at a time, nobody rushing you out.</p></article>
+      <article class="card"><img src="img/cappuccinos.webp" alt="Two cappuccinos on a wooden board" loading="lazy"><time>16:00</time><p>Saturday cupping table: free, ten seats, first come.</p></article>
+      <article class="card"><img src="img/interior.webp" alt="The café interior in the evening" loading="lazy"><time>19:00</time><p>Lights down, decaf flat whites, somebody always finishing a thesis.</p></article>
+    </div></div>
+  </div>
+</section>
+
+<style>
+.beans{background:var(--esp);padding:clamp(90px,12vw,160px) 0 60px}
+.beans h2{color:var(--crema);margin-bottom:40px}
+.bag{position:sticky;top:90px;height:min(600px,calc(100svh - 120px));border-radius:20px;padding:clamp(24px,3.5vw,52px);display:grid;grid-template-columns:1fr 1fr;gap:4vw;margin-bottom:48px;overflow:hidden;transform-origin:50% 0}
+.bag:nth-child(1){background:var(--cherry);color:var(--milk)}
+.bag:nth-child(2){background:var(--bean);color:var(--ink);top:114px}
+.bag:nth-child(3){background:var(--crema);color:var(--ink);top:138px}
+.bag h3{font-size:clamp(44px,6vw,96px);font-variation-settings:"wdth" 62;letter-spacing:-.02em}
+.bag .meta{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;margin:22px 0;font-size:15px}
+.bag .meta dt{opacity:.72}.bag .meta dd{margin:0;font-weight:600}
+.bag .notes{font-size:clamp(22px,2.4vw,32px);font-variation-settings:"wdth" 85;font-weight:600;line-height:1.15;max-width:20ch;margin:0}
+.bag .price{display:flex;gap:16px;align-items:baseline;margin-top:auto;padding-top:20px;font-size:15px}
+.bag .price b{font-size:clamp(22px,2vw,28px)}
+.bag .l{display:flex;flex-direction:column}
+.bag img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.roast{display:inline-flex;gap:4px;align-items:center;vertical-align:middle}.roast i{width:14px;height:14px;border-radius:50%;border:2px solid currentColor}.roast i.on{background:currentColor}
+@media(max-width:800px){.bag{position:relative;top:0!important;height:auto;grid-template-columns:1fr;margin-bottom:20px}.bag img{height:190px;order:-1}}
+</style>
+<section class="beans" id="beans">
+  <div class="wrap">
+    <h2 class="big">On the shelf now</h2>
+    <div id="bags"></div>
+    <p class="note">Sample coffees. Every bag is roasted within the week and ground for you on request.</p>
+  </div>
+</section>
+
+<style>
+.band{height:60svh;overflow:hidden;position:relative}
+.band img{position:absolute;left:0;top:-15%;width:100%;height:130%;object-fit:cover}
+.visit{background:var(--cherry);color:var(--milk);padding:clamp(80px,10vw,140px) 0}
+.visit .g{display:grid;grid-template-columns:1fr 1fr;gap:6vw}
+.visit h2{margin-bottom:28px}
+.addr{font-size:clamp(24px,2.4vw,34px);line-height:1.2;font-weight:700;font-variation-settings:"wdth" 85;margin:0 0 18px}
+.visit .g p{max-width:40ch}
+.hours{list-style:none;padding:0;margin:0}
+.hours li{display:grid;grid-template-columns:1fr auto;align-items:center;padding:15px 0;border-bottom:1px solid rgba(243,237,227,.3);font-size:18px}
+.hours li span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.hours li.today{font-weight:700}
+.hours li.today span:first-child::after{content:"Today";font-size:12px;font-weight:700;background:var(--milk);color:var(--cherry);border-radius:99px;padding:3px 9px;margin-left:10px;vertical-align:2px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--milk);color:var(--esp);text-decoration:none;font-weight:700;padding:14px 26px;border-radius:99px;min-height:50px;transition:transform .3s}
+.btn:hover{transform:translateY(-2px)}
+.status{display:inline-flex;margin-bottom:22px;padding:8px 14px;border-radius:99px;background:rgba(22,14,10,.25);font-size:15px}
+@media(max-width:800px){.visit .g{grid-template-columns:1fr;gap:48px}.band{height:42svh}}
+footer{background:var(--esp);padding:60px 0 30px;overflow:hidden}
+footer .word{padding-right:.035em;font-weight:900;font-variation-settings:"wdth" 62;font-size:31vw;line-height:.78;letter-spacing:-.035em;color:var(--cherry);text-align:center;white-space:nowrap}
+footer .fine{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;font-size:14px;opacity:.7;margin-top:30px}
+footer .fine a{text-decoration:none}
+</style>
+<div class="band" aria-hidden="true"><img src="img/corner.webp" alt="" loading="lazy"></div>
+<section class="visit" id="visit">
+  <div class="wrap g">
+    <div>
+      <h2 class="big">Come in.</h2>
+      <p class="addr">Ground floor, The Mint House<br>Ngong Road, Nairobi</p>
+      <p>Ten minutes from the CBD. Parking round the back, bikes welcome, a plug at every second table and the wifi password printed on the cups.</p>
+      <a class="btn" href="https://www.google.com/maps/search/Ngong+Road+Nairobi">Get directions <span aria-hidden="true">→</span></a>
+      <p class="note">Sample address and hours.</p>
+    </div>
+    <div><span class="status" id="status"></span><ul class="hours" id="hours"></ul></div>
+  </div>
+</section>
+<footer>
+  <div class="word" id="fword" aria-hidden="true"><span>mlima</span></div>
+  <div class="wrap fine"><span>Mlima Coffee Bar — a concept site with sample content.</span><span>Photography from Pexels.</span><a href="#top">Back to top ↑</a></div>
+</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script>
+{
+const MENU={"Espresso bar":[["Espresso","Double ristretto, today's Nyeri","200","espresso-cup"],["Cortado","Equal parts espresso and silky milk","280","flat-white"],["Flat white","Our most-poured drink","320","latte-pour"],["Cappuccino","Dry, tall, dusted if you ask","320","cappuccinos"],["Iced long black","Over big cubes, a twist of orange","300","espresso-pour"]],
+"Filter":[["V60 of the week","Ask what's on — usually something wild","380","pour-glass"],["Batch brew","Free refill before 9:00","250","server"],["Chemex for two","Fifteen minutes, worth it","650","pourover-field"],["Cold brew","Steeped 18 hours","350","pour-server"]],
+"Not coffee":[["Masala chai","Black tea, ginger, cardamom, whole milk","220","stir"],["Iced rosella","Hibiscus, lime, a little honey","250","pour-glass"],["Hot chocolate","Dark, not too sweet","300","cappuccinos"]],
+"From the oven":[["Cardamom mandazi","Three, warm, sugared","150","corner"],["Banana bread","Toasted, salted butter","250","interior"],["Butter croissant","Baked here at 5:30","280","corner"]]};
+const BAGS=[["Nyeri AA","Othaya, Nyeri","1,800 m","SL28 · SL34","Washed","Blackcurrant, grapefruit, brown sugar",2,"1,400","Filter, espresso","beans"],["Kirinyaga Peaberry","Kianyaga, Kirinyaga","1,650 m","SL28 · Ruiru 11","Washed","Red apple, tomato leaf, honey",3,"1,350","Filter","beans2"],["Murang'a House","Kangema, Murang'a","1,750 m","Batian · SL34","Natural","Plum, dark chocolate, molasses",4,"1,200","Espresso, milk drinks","espresso-cup"]];
+const HRS=[["Monday","6:30 – 21:00"],["Tuesday","6:30 – 21:00"],["Wednesday","6:30 – 21:00"],["Thursday","6:30 – 21:00"],["Friday","6:30 – 22:00"],["Saturday","8:00 – 22:00"],["Sunday","8:00 – 18:00"]];
+const $=s=>document.querySelector(s);
+const hasG=!!(window.gsap&&window.ScrollTrigger);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tabs=$('#tabs'),rows=$('#rows'),mimg=$('#mimg'),mcap=$('#mcap');
+const keys=Object.keys(MENU);let cur=keys[0];
+function show(img,name){if(mimg.dataset.k===img){mcap.textContent=name;return}mimg.dataset.k=img;mimg.src='img/'+img+'.webp';mcap.textContent=name;if(hasG&&!reduce)gsap.fromTo(mimg,{scale:1.08,opacity:.5},{scale:1,opacity:1,duration:.6,ease:'power3.out'})}
+function renderTabs(){tabs.innerHTML=keys.map(k=>`<button role="tab" aria-selected="${k===cur}" tabindex="${k===cur?0:-1}">${k}</button>`).join('')}
+function renderRows(){rows.innerHTML=MENU[cur].map((r,i)=>`<li data-i="${i}"><b>${r[0]}</b><span>${r[1]}</span><em>KSh ${r[2]}</em></li>`).join('');show(MENU[cur][0][3],MENU[cur][0][0])}
+function pick(k){cur=k;renderTabs();renderRows();if(hasG&&!reduce)gsap.from('#rows li',{y:18,opacity:0,stagger:.05,duration:.5,ease:'power3.out'})}
+renderTabs();renderRows();
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.textContent)});
+tabs.addEventListener('keydown',e=>{const i=keys.indexOf(cur);let n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:null;if(n===null)return;n=(n+keys.length)%keys.length;pick(keys[n]);tabs.children[n].focus()});
+const over=e=>{const li=e.target.closest('li');if(!li)return;const r=MENU[cur][+li.dataset.i];show(r[3],r[0])};
+rows.addEventListener('mouseover',over);
+$('#bags').innerHTML=BAGS.map(b=>`<article class="bag"><div class="l"><h3>${b[0]}</h3><dl class="meta"><dt>Farm area</dt><dd>${b[1]}</dd><dt>Altitude</dt><dd>${b[2]}</dd><dt>Variety</dt><dd>${b[3]}</dd><dt>Process</dt><dd>${b[4]}</dd><dt>Roast</dt><dd><span class="roast" role="img" aria-label="Roast ${b[6]} of 5">${[1,2,3,4,5].map(i=>`<i class="${i<=b[6]?'on':''}"></i>`).join('')}</span></dd><dt>Best as</dt><dd>${b[8]}</dd></dl><p class="notes">${b[5]}</p><p class="price"><b>KSh ${b[7]}</b><span>250 g bag</span></p></div><img src="img/${b[9]}.webp" alt="" loading="lazy"></article>`).join('');
+const d=new Date(),dow=(d.getDay()+6)%7;
+$('#hours').innerHTML=HRS.map((h,i)=>`<li class="${i===dow?'today':''}"><span>${h[0]}</span><span>${h[1]}</span></li>`).join('');
+{const t=s=>{const[a,b]=s.split(':');return +a*60+ +b};const [o,c]=HRS[dow][1].split(' – ');const m=d.getHours()*60+d.getMinutes();const op=m>=t(o)&&m<t(c);
+ const txt=op?`Open now · until ${c}`:`Closed now · opens ${m>=t(c)?HRS[(dow+1)%7][1].split(' – ')[0]+' tomorrow':o}`;
+ $('#open').textContent=txt;$('#status').textContent=txt;if(!op)$('#open').classList.add('closed')}
+function fit(el,cap,k=.97){el.style.fontSize='100px';const r=document.createRange();r.selectNodeContents(el);const cw=r.getBoundingClientRect().width;const w=el.clientWidth;el.style.fontSize=Math.min(100*w/cw*k,cap||1e4)+'px'}
+const fitAll=()=>{fit($('#word'),innerHeight*.7);fit($('#fword'),0,.9);if(window.ScrollTrigger)ScrollTrigger.refresh()};
+fitAll();document.fonts.load('900 100px Archivo').then(fitAll).catch(()=>{});document.fonts.ready.then(fitAll);addEventListener('load',fitAll);addEventListener('resize',fitAll);
+
+if(hasG&&!reduce){
+document.documentElement.classList.add('js');
+gsap.registerPlugin(ScrollTrigger,SplitText);
+let lenis=null;
+if(window.Lenis){lenis=new Lenis({lerp:.1});window.lenis=lenis;lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+const startClip=matchMedia('(max-width:700px),(orientation:portrait)').matches?'inset(28% 12% 13% 12% round 14px)':'inset(17% 36.5% 24% 36.5% round 16px)';
+if(lenis)lenis.stop();
+const ld={v:20};
+gsap.timeline({onComplete:()=>lenis&&lenis.start()})
+ .to(ld,{v:212,duration:1.2,ease:'power2.inOut',onUpdate:()=>{$('#ld').textContent=Math.round(ld.v)}})
+ .to('#lbar',{width:'100%',duration:1.2,ease:'power2.inOut'},0)
+ .to('.loader',{clipPath:'inset(0 0 100% 0)',duration:.8,ease:'power4.inOut'})
+ .from('.hero .word span',{yPercent:100,duration:1.1,stagger:.08,ease:'power4.out'},'-=.45')
+ .from('.hero .media',{clipPath:'inset(60% 50% 40% 50% round 16px)',duration:1.1,ease:'power4.out'},'<.15')
+ .from('.hero .top > *',{y:24,opacity:0,stagger:.1,duration:.7},'<.3')
+ .set('.loader',{display:'none'});
+gsap.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:'+=150%',scrub:.5,pin:true}})
+ .fromTo('.hero .media',{clipPath:startClip},{clipPath:'inset(0% 0% 0% 0% round 0px)',ease:'power1.inOut',duration:1,immediateRender:false},0)
+ .to('.hero .media img',{scale:1,ease:'none',duration:1},0)
+ .to('.hero .word',{yPercent:35,opacity:0,ease:'none',duration:.8},0)
+ .to('.hero .top',{opacity:0,y:-30,ease:'none',duration:.35},0)
+ .to('.hero .shade',{opacity:1,duration:.3},.7)
+ .fromTo('.hero .tag',{opacity:0,y:40},{opacity:1,y:0,duration:.3},.75)
+ .to({},{duration:.25});
+const mq=$('#mq');mq.innerHTML+=mq.innerHTML;let mx=0;
+gsap.ticker.add(()=>{const v=lenis?lenis.velocity:0;mx-=0.7+Math.min(Math.abs(v)*.3,14);const w=mq.scrollWidth/2;if(mx<=-w)mx+=w;mq.style.transform=`translate3d(${mx}px,0,0)`});
+const temps=[24,35,196,93],bg=['#a8231b','#cfd3b4','#5a3420','#160e0a'],fg=['#f3ede3','#160e0a','#f3ede3','#f3ede3'];
+const layers=gsap.utils.toArray('.sbg i');
+const chs=gsap.utils.toArray('.story .ch'),imgs=gsap.utils.toArray('.story .pics img'),steps=gsap.utils.toArray('#steps li');
+const tn={v:24};let last=0;
+const st=gsap.timeline({onUpdate:()=>{const i=Math.max(0,Math.min(3,Math.floor(st.time()+.4)));if(i!==last){steps[last].classList.remove('on');steps[i].classList.add('on');last=i}},scrollTrigger:{trigger:'.story',start:'top top',end:'+=320%',scrub:.6,pin:true}});
+gsap.set(chs.slice(1),{autoAlpha:0});
+for(let i=1;i<4;i++){const t=i-1+.35;
+  st.to(chs[i-1],{autoAlpha:0,yPercent:-25,duration:.22,ease:'power2.in'},t)
+    .fromTo(chs[i],{autoAlpha:0,yPercent:25},{autoAlpha:1,yPercent:0,duration:.28,ease:'power2.out'},t+.3)
+    .fromTo(imgs[i],{clipPath:'inset(100% 0% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:.55,ease:'power2.inOut'},t)
+    .fromTo(imgs[i],{scale:1.2},{scale:1,duration:.7,ease:'none'},t)
+    .fromTo(layers[i],{clipPath:'inset(100% 0% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:.55,ease:'power2.inOut'},t)
+    .set('.story',{'--fg':fg[i],'--bg':bg[i]},t+.26)
+    .to(tn,{v:temps[i],duration:.5,ease:'power1.inOut',onUpdate:()=>{$('#tnum').textContent=Math.round(tn.v)}},t+.05);
+}
+st.to({},{duration:.4});
+document.fonts.ready.then(()=>{
+  gsap.utils.toArray('.menu h2,.day h2,.beans h2,.visit h2').forEach(h=>{
+    const s=SplitText.create(h,{type:'chars,words',mask:'chars'});
+    gsap.from(s.chars,{yPercent:110,stagger:.02,duration:.8,ease:'power4.out',scrollTrigger:{trigger:h,start:'top 85%'}});
+  });
+  const fs=SplitText.create('#fword span',{type:'chars'});fit($('#fword'),0,.9);
+  gsap.from(fs.chars,{yPercent:100,stagger:.06,ease:'none',scrollTrigger:{trigger:'footer',start:'top bottom',end:'bottom bottom',scrub:true}});
+  ScrollTrigger.refresh();
+});
+gsap.from('.rows li',{y:24,opacity:0,stagger:.06,duration:.7,ease:'power3.out',scrollTrigger:{trigger:'.rows',start:'top 85%'}});
+const mm=gsap.matchMedia();
+mm.add('(min-width:701px)',()=>{
+  const tr=$('#track');const dist=()=>tr.scrollWidth-innerWidth;
+  const tl=gsap.timeline({scrollTrigger:{trigger:'.day',start:'top top',end:()=>'+='+dist()*1.1,scrub:.5,pin:true,invalidateOnRefresh:true}});
+  tl.to(tr,{x:()=>-dist(),ease:'none'},0).to('#sun',{left:'100%',ease:'none'},0).to('.day',{backgroundColor:'#e7c08a',ease:'none'},0);
+  gsap.utils.toArray('.bag').forEach((b,i,a)=>{if(i<a.length-1)gsap.to(b,{scale:.94,filter:'brightness(.55)',ease:'none',scrollTrigger:{trigger:a[i+1],start:'top bottom',end:'top 140px',scrub:true}})});
+});
+gsap.utils.toArray('.bag img').forEach(im=>gsap.fromTo(im,{scale:1.15},{scale:1,ease:'none',scrollTrigger:{trigger:im,start:'top bottom',end:'bottom top',scrub:true}}));
+gsap.to('.band img',{yPercent:18,ease:'none',scrollTrigger:{trigger:'.band',start:'top bottom',end:'bottom top',scrub:true}});
+const names=['Green','Cinnamon','City','Full City','Vienna','French'],cols=['#9aa36f','#c9a46a','#a8743f','#7a4a28','#4e2e1a','#2a1810'];
+let gi=-1;ScrollTrigger.create({start:0,end:'max',onUpdate:s=>{const i=Math.min(5,Math.floor(s.progress*6));if(i!==gi){gi=i;$('#gname').textContent=names[i];$('#gdot').style.background=cols[i]}}});
+}
+}
+</script>
+</body>
+</html>

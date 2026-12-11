@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two coffee shops, two ways — Peter Robia</title>
+<meta name="description" content="Two concept websites for coffee shops: Mlima, a scroll-animated site, and Lassú, an editable WordPress block theme.">
+<style>
+:root{--bg:#f3f1ec;--ink:#17130f;--muted:#5b554d;--card:#fff;--line:#e3ded5;--a:#a8231b;--b:#14231b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+header{padding:clamp(56px,10vw,110px) 0 clamp(32px,5vw,56px)}
+h1{font-size:clamp(40px,6.4vw,84px);line-height:1;letter-spacing:-.035em;margin:0 0 20px;font-weight:800;text-wrap:balance;max-width:14ch}
+.lede{font-size:clamp(18px,1.8vw,21px);color:var(--muted);max-width:56ch;margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,36px);padding-bottom:clamp(56px,8vw,96px)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.shot{display:block;aspect-ratio:16/10;overflow:hidden;background:#ddd}
+.shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.card:hover .shot img{transform:scale(1.03)}
+.body{padding:clamp(20px,2.6vw,32px);display:flex;flex-direction:column;gap:12px;flex:1}
+.tag{font-size:14px;font-weight:600;color:var(--muted)}
+h2{margin:0;font-size:clamp(28px,3vw,38px);line-height:1.05;letter-spacing:-.02em}
+.body p{margin:0;color:var(--muted)}
+ul{margin:4px 0 0;padding-left:1.1em;color:var(--muted);font-size:15.5px}
+li{margin:3px 0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:650;font-size:15px;border:1.5px solid var(--ink)}
+.btn.solid{background:var(--ink);color:#fff}
+.btn.solid.a{background:var(--a);border-color:var(--a)}
+.btn.solid.b{background:var(--b);border-color:var(--b)}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 24px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>Two coffee shops, two ways.</h1>
+  <p class="lede">The same brief built twice: a hand-coded site with scroll-driven animation, and a WordPress block theme the owner can edit without a developer. Both are concepts with sample content.</p>
+</header>
+<main class="wrap grid">
+  <article class="card">
+    <a class="shot" href="mlima/" aria-label="Open the Mlima site"><img src="assets/mlima.webp" alt="Mlima site: a giant red wordmark with an espresso photo growing out of it"></a>
+    <div class="body">
+      <span class="tag">Hand-coded HTML · GSAP · Lenis</span>
+      <h2>Mlima Coffee Bar</h2>
+      <p>A Nairobi roastery for Kenyan single-origin coffee. The page "roasts" as you scroll, from cherry red to espresso.</p>
+      <ul>
+        <li>The photo grows out of the wordmark until it fills the screen</li>
+        <li>Pinned story with a temperature counter</li>
+        <li>Sideways "day at the bar" strip and stacking bean cards</li>
+      </ul>
+      <div class="btns"><a class="btn solid a" href="mlima/">Open the site</a></div>
+    </div>
+  </article>
+  <article class="card">
+    <a class="shot" href="lassu/" aria-label="Open the Lassú preview"><img src="assets/lassu.webp" alt="Lassú site: an italic serif name above a framed photo of a Chemex and kettle"></a>
+    <div class="body">
+      <span class="tag">WordPress block theme · theme.json · patterns</span>
+      <h2>Lassú</h2>
+      <p>A slow pour-over bar in the Buda hills. The home page is a brew recipe: a dot-matrix scale counts the 3½ minutes as you scroll.</p>
+      <ul>
+        <li>Every word and photo editable in the Site Editor</li>
+        <li>Three style variations; fonts and scripts self-hosted</li>
+        <li>Motion turns off for visitors who prefer reduced motion</li>
+      </ul>
+      <div class="btns"><a class="btn solid b" href="lassu/">Open the preview</a><a class="btn" href="downloads/lassu-wordpress-theme.zip">Download the theme</a></div>
+    </div>
+  </article>
+</main>
+<footer><div class="wrap"><span>Built by Peter Robia · <a href="https://github.com/se-xy">github.com/se-xy</a></span><span>Photography from Pexels</span></div></footer>
+</body>
+</html>
