@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Two coffee shops, two ways — Peter Robia</title>
-<meta name="description" content="Two concept websites for coffee shops: Mlima, a scroll-animated site, and Lassú, an editable WordPress block theme.">
+<title>Three coffee shops, three ways — Peter Robia</title>
+<meta name="description" content="Three concept websites for coffee shops: Mlima, a scroll-animated site, Lassú, an editable WordPress block theme, and Köd, a Budapest scroll-story site.">
 <style>
-:root{--bg:#f3f1ec;--ink:#17130f;--muted:#5b554d;--card:#fff;--line:#e3ded5;--a:#a8231b;--b:#14231b}
+:root{--bg:#f3f1ec;--ink:#17130f;--muted:#5b554d;--card:#fff;--line:#e3ded5;--a:#a8231b;--b:#14231b;--c:#9a4a16}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
@@ -30,6 +30,9 @@ li{margin:3px 0}
 .btn.solid{background:var(--ink);color:#fff}
 .btn.solid.a{background:var(--a);border-color:var(--a)}
 .btn.solid.b{background:var(--b);border-color:var(--b)}
+.btn.solid.c{background:var(--c);border-color:var(--c)}
+.shot.kod{display:flex;align-items:flex-end;background:#14231b;color:#f6efe6;text-decoration:none}
+.shot.kod span{font-size:clamp(64px,9vw,120px);line-height:.85;font-weight:800;letter-spacing:-.04em;padding:18px}
 .btn:hover{transform:translateY(-1px)}
 .btn:focus-visible{outline:2px solid var(--a);outline-offset:3px}
 footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color:var(--muted)}
@@ -40,8 +43,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
 </head>
 <body>
 <header class="wrap">
-  <h1>Two coffee shops, two ways.</h1>
-  <p class="lede">The same brief built twice: a hand-coded site with scroll-driven animation, and a WordPress block theme the owner can edit without a developer. Both are concepts with sample content.</p>
+  <h1>Three coffee shops, three ways.</h1>
+  <p class="lede">The same brief built three ways: hand-coded sites with scroll-driven animation, and a WordPress block theme the owner can edit without a developer. All are concepts with sample content.</p>
 </header>
 <main class="wrap grid">
   <article class="card">
@@ -70,6 +73,20 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 
         <li>Motion turns off for visitors who prefer reduced motion</li>
       </ul>
       <div class="btns"><a class="btn solid b" href="lassu/">Open the preview</a><a class="btn" href="downloads/lassu-wordpress-theme.zip">Download the theme</a></div>
+    </div>
+  </article>
+  <article class="card">
+    <a class="shot kod" href="kod/" aria-label="Open the Köd site"><span>KÖD</span></a>
+    <div class="body">
+      <span class="tag">Hand-coded HTML · CSS · JavaScript</span>
+      <h2>Köd Coffee Shop</h2>
+      <p>A small specialty coffee shop in Budapest. Follow a cherry from 24°C on the farm to 93°C in your cup as you scroll.</p>
+      <ul>
+        <li>Temperature chapters with full-bleed colour shifts</li>
+        <li>Menu tabs, bean cards and a day-at-the-shop timeline</li>
+        <li>Live open/closed status from the opening hours</li>
+      </ul>
+      <div class="btns"><a class="btn solid c" href="kod/">Open the site</a></div>
     </div>
   </article>
 </main>

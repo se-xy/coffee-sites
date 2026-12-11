@@ -1,6 +1,6 @@
-# Two coffee shops, two ways
+# Three coffee shops, three ways
 
-Two concept websites for coffee shops, built from the same brief.
+Three concept websites for coffee shops, built from the same brief.
 
 **Live:** https://se-xy.github.io/coffee-sites/
 
@@ -8,6 +8,7 @@ Two concept websites for coffee shops, built from the same brief.
 |---|---|---|
 | [Mlima](https://se-xy.github.io/coffee-sites/mlima/) | A Nairobi roastery. The page "roasts" as you scroll: cherry red → green bean → roast → espresso. | Hand-coded HTML/CSS, GSAP + ScrollTrigger, Lenis |
 | [Lassú](https://se-xy.github.io/coffee-sites/lassu/) | A slow pour-over bar in the Buda hills. A pinned brew clock counts 0:00 → 3:30 on a dot-matrix scale. | WordPress block theme (theme.json, templates, patterns), GSAP, Lenis |
+| [Köd](https://se-xy.github.io/coffee-sites/kod/) | A Budapest specialty coffee shop. A temperature scroll story follows a cherry from 24°C on the farm to 93°C in the cup. | Hand-coded HTML/CSS/JavaScript, self-contained single file |
 
 ## Lassú is a real WordPress theme
 
@@ -22,8 +23,8 @@ Edit everything in **Appearance → Editor**. If you change a brew step's "0:45 
 
 ## Notes
 
-- Fonts and scripts are self-hosted, so neither site sends visitors' data to Google or a CDN.
-- Both sites switch their animation off for visitors who prefer reduced motion.
+- Fonts and scripts are self-hosted, so none of the sites sends visitors' data to Google or a CDN.
+- All three sites switch their animation off for visitors who prefer reduced motion.
 - The names, addresses, menus and prices are sample content.
-- Photographs are from [Pexels](https://www.pexels.com/license/). Replace them with your own before selling or redistributing the theme.
+- Mlima and Lassú photographs are from [Pexels](https://www.pexels.com/license/); Köd uses generated demo imagery. Replace them with your own before selling or redistributing the theme.
 - GSAP is under the [GreenSock Standard License](https://gsap.com/standard-license), and Lenis is MIT-licensed.
